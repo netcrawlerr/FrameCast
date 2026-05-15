@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿#if WINDOWS
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace FrameCast.Capture.Windows;
@@ -18,3 +19,4 @@ public class WindowsScreenCaptureService
         return bitmap;
     }
 }
+#endif

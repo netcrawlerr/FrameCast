@@ -1,8 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows</TargetFramework>
-	  <UseWindowsForms>true</UseWindowsForms>
+    <TargetFrameworks>net9.0;net9.0-windows</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms Condition="'$(TargetFramework)' == 'net9.0-windows'">true</UseWindowsForms>
 	  <!-- needed for Screen capture -->
 	  <UseWPF>false</UseWPF>
 	  <Nullable>enable</Nullable>

@@ -1,18 +1,26 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFrameworks>net9.0;net9.0-windows</TargetFrameworks>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        
+        <EnableWindowsTargeting>true</EnableWindowsTargeting>
 
-  <PropertyGroup>
-		<OutputType>Exe</OutputType>
-		<TargetFramework>net9.0-windows</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<UseWindowsForms>true</UseWindowsForms>
-		<Nullable>enable</Nullable>
-	</PropertyGroup>
+        <UseWindowsForms Condition="'$(TargetFramework)' == 'net9.0-windows'">true</UseWindowsForms>
+    </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\FrameCast.Capture.Windows\FrameCast.Capture.Windows.csproj" />
-    <ProjectReference Include="..\FrameCast.Encoding\FrameCast.Encoding.csproj" />
-    <ProjectReference Include="..\FrameCast.Protocol\FrameCast.Protocol.csproj" />
-    <ProjectReference Include="..\FrameCast.Transport\FrameCast.Transport.csproj" />
-  </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\FrameCast.Encoding\FrameCast.Encoding.csproj" />
+        <ProjectReference Include="..\FrameCast.Protocol\FrameCast.Protocol.csproj" />
+        <ProjectReference Include="..\FrameCast.Transport\FrameCast.Transport.csproj" />
+    </ItemGroup>
 
+    <ItemGroup Condition="'$(TargetFramework)' == 'net9.0-windows'">
+        <ProjectReference Include="..\FrameCast.Capture.Windows\FrameCast.Capture.Windows.csproj" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
+        <ProjectReference Include="..\FrameCast.Capture.Linux\FrameCast.Capture.Linux.csproj" />
+    </ItemGroup>
 </Project>

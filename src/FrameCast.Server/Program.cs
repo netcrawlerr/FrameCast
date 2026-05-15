@@ -3,7 +3,11 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Threading.Tasks;
+
+#if WINDOWS
 using FrameCast.Capture.Windows;
+#endif
+
 using FrameCast.Encoding;
 using FrameCast.Protocol;
 using FrameCast.Transport;
@@ -26,7 +30,15 @@ class Program
         var client = new TcpFrameClient(serverIp, port);
         await client.StartAsync();
 
+
+#if WINDOWS
         var captureService = new WindowsScreenCaptureService();
+
+#else
+        Console.WriteLine("Linux Capture Service not implemented. Streaming disabled.");
+        return;
+
+#endif
         var encoder = new JpegFrameEncoder();
 
         Console.WriteLine("System initialized. Waiting for a viewer to connect...");
@@ -44,6 +56,8 @@ class Program
                     // Check if anyone besides the capture client is connected
                     if (server.ConnectedClientsCount > 1)
                     {
+#if WINDOWS
+
                         var bmp = captureService.CaptureFullScreen();
                         var jpeg = encoder.Encode(bmp);
 
@@ -58,6 +72,11 @@ class Program
                         frameCount++;
                         Console.WriteLine($"Streaming: Sent frame {frameCount}");
                         await Task.Delay(frameDelay);
+
+#else
+                           await Task.Delay(1000); // placeholder
+
+#endif
                     }
                     else
                     {
@@ -110,6 +129,7 @@ class Program
                 }
             }
         }
+
         return null;
     }
 }
